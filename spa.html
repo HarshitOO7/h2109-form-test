@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPA embed</title></head><body style="font-family:sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem"><nav><a href="#" data-r="home">Home</a> | <a href="#" data-r="contact">Contact (has form)</a> | <a href="#" data-r="about">About</a></nav><div id="view"></div><p id="log"></p>
+<script>
+var view=document.getElementById('view');
+function render(r,push){
+  if(push)history.pushState({},'','/h2109-form-test/spa/'+r+location.search);
+  view.innerHTML='<h1>'+r+'</h1>';
+  if(r==='contact'){var s=document.createElement('script');s.src='https://app.humanoid.marketing/embed.js';s.async=true;s.setAttribute('data-form','zz-test-clinic-erbs');view.appendChild(s);}
+  setTimeout(function(){document.getElementById('log').textContent='iframes on page: '+document.querySelectorAll('iframe').length+' | path: '+location.pathname},1500);
+}
+document.querySelectorAll('a[data-r]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();render(a.dataset.r,true)})});
+window.addEventListener('popstate',function(){render((location.pathname.split('/').pop())||'home',false)});
+render('home',false);
+</script></body></html>
